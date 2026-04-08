@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "submission": {
+      "title": "Assessment Submission",
+      "description": "A participant's assessment results including answers and AI scores.",
+      "type": "object",
+      "properties": {
+        "participantId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "personalInfo": {
+          "type": "object",
+          "properties": {
+            "age": { "type": "string" },
+            "gender": { "type": "string" },
+            "ethnicity": { "type": "string" }
+          }
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "topicId": { "type": "string" },
+              "version": { "type": "string", "enum": ["human", "ai"] },
+              "answers": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "grading": {
+                "type": "object",
+                "properties": {
+                  "scores": { "type": "array", "items": { "type": "number" } },
+                  "reasonings": { "type": "array", "items": { "type": "string" } },
+                  "totalScore": { "type": "number" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": ["participantId", "timestamp", "responses"]
+    }
+  },
+  "firestore": {
+    "/submissions/{submissionId}": {
+      "schema": "submission",
+      "description": "Collection of all participant submissions"
+    }
+  }
+}

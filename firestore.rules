@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.email == "xyujin674@gmail.com";
+    }
+
+    match /submissions/{submissionId} {
+      // Anyone can create a submission (participants)
+      allow create: if true;
+      
+      // Only admin can read or delete submissions
+      allow read, delete: if isAdmin();
+      
+      // No updates allowed to preserve integrity
+      allow update: if false;
+    }
+  }
+}
